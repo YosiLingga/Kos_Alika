@@ -118,7 +118,9 @@ export default function DaftarPenghuniPage() {
           <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
             <CheckCircle2 className="h-8 w-8" />
           </div>
-          <h2 className="text-xl font-extrabold text-gray-900">Pendaftaran Terkirim</h2>
+          <h2 className="text-xl font-extrabold text-gray-900">
+            Pendaftaran Terkirim
+          </h2>
           <p className="mt-2 text-sm leading-relaxed text-gray-600">
             Data pendaftaran untuk{" "}
             <span className="font-bold text-gray-900">{form.email}</span> berhasil
@@ -136,7 +138,7 @@ export default function DaftarPenghuniPage() {
   }
 
   return (
-    <div className="mx-auto min-h-screen w-full max-w-lg px-4 py-6 sm:py-10">
+    <div className="mx-auto min-h-screen w-full max-w-2xl px-4 py-6 sm:px-6 sm:py-10">
       <Link
         href="/"
         className="mb-4 inline-flex min-h-[40px] items-center gap-2 text-xs font-bold text-gray-700 hover:text-gray-900"
@@ -146,8 +148,10 @@ export default function DaftarPenghuniPage() {
       </Link>
 
       <GlassCard strong>
-        <h1 className="text-xl font-extrabold text-gray-900">Pendaftaran Penghuni</h1>
-        <p className="mt-1 text-xs text-gray-600">
+        <h1 className="text-xl font-extrabold text-gray-900 md:text-2xl">
+          Pendaftaran Penghuni
+        </h1>
+        <p className="mt-1 text-xs text-gray-600 md:text-sm">
           Daftar satu kali. Pastikan nomor WhatsApp dan email aktif.
         </p>
 
@@ -157,32 +161,39 @@ export default function DaftarPenghuniPage() {
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="mt-5 space-y-3.5">
-          <div>
-            <label className="mb-1 block text-xs font-bold text-gray-700">
-              Nama Lengkap *
-            </label>
-            <input
-              type="text"
-              required
-              value={form.namaLengkap}
-              onChange={(e) => setForm({ ...form, namaLengkap: e.target.value })}
-              placeholder="Sesuai KTP (minimal 3 karakter)"
-              className="h-11 w-full rounded-2xl border border-gray-200 bg-white/95 px-3.5 text-sm outline-none focus:border-blue-600"
-            />
-          </div>
+        <form onSubmit={handleSubmit} className="mt-5 space-y-4">
+          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+            <div>
+              <label className="mb-1 block text-xs font-bold text-gray-700">
+                Nama Lengkap *
+              </label>
+              <input
+                type="text"
+                required
+                value={form.namaLengkap}
+                onChange={(e) =>
+                  setForm({ ...form, namaLengkap: e.target.value })
+                }
+                placeholder="Sesuai KTP (minimal 3 karakter)"
+                className="h-11 w-full rounded-2xl border border-gray-200 bg-white/95 px-3.5 text-sm outline-none focus:border-blue-600"
+              />
+            </div>
 
-          <div>
-            <label className="mb-1 block text-xs font-bold text-gray-700">
-              Nama Panggilan <span className="font-normal text-gray-400">(Opsional)</span>
-            </label>
-            <input
-              type="text"
-              value={form.namaPanggilan}
-              onChange={(e) => setForm({ ...form, namaPanggilan: e.target.value })}
-              placeholder="Otomatis dari kata pertama jika kosong"
-              className="h-11 w-full rounded-2xl border border-gray-200 bg-white/95 px-3.5 text-sm outline-none focus:border-blue-600"
-            />
+            <div>
+              <label className="mb-1 block text-xs font-bold text-gray-700">
+                Nama Panggilan{" "}
+                <span className="font-normal text-gray-400">(Opsional)</span>
+              </label>
+              <input
+                type="text"
+                value={form.namaPanggilan}
+                onChange={(e) =>
+                  setForm({ ...form, namaPanggilan: e.target.value })
+                }
+                placeholder="Otomatis dari kata pertama jika kosong"
+                className="h-11 w-full rounded-2xl border border-gray-200 bg-white/95 px-3.5 text-sm outline-none focus:border-blue-600"
+              />
+            </div>
           </div>
 
           <div>
@@ -221,7 +232,9 @@ export default function DaftarPenghuniPage() {
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-bold text-gray-700">Email *</label>
+              <label className="mb-1 block text-xs font-bold text-gray-700">
+                Email *
+              </label>
               <input
                 type="email"
                 required
