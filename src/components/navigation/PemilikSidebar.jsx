@@ -44,6 +44,13 @@ export default function PemilikSidebar({ children }) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
 
+  const handleKeluar = () => {
+    if (typeof window !== "undefined") {
+      localStorage.removeItem("kos_alika_session");
+      window.location.href = "/";
+    }
+  };
+
   const renderNavLinks = () => (
     <div className="flex flex-col gap-1">
       {PEMILIK_MENUS.map((menu) => {
@@ -81,71 +88,83 @@ export default function PemilikSidebar({ children }) {
   );
 
   return (
-    <div className="min-h-screen w-full lg:flex">
-      {/* Sidebar Desktop (>= 1024px) */}
-      <aside className="glass-card-strong hidden w-72 shrink-0 flex-col justify-between border-r border-white/80 p-5 lg:sticky lg:top-0 lg:flex lg:h-screen">
-        <div className="overflow-y-auto pr-1 no-scrollbar">
-          <div className="mb-6 flex items-center gap-3 px-2">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-blue-600 text-white shadow-md">
-              <Building2 className="h-5 w-5" />
-            </div>
-            <div>
-              <h1 className="text-base font-extrabold tracking-tight text-gray-900">
-                Kos Alika
-              </h1>
-              <p className="text-xs font-medium text-gray-500">Panel Pemilik Kos</p>
-            </div>
+    <div className="min-h-screen w-full lg:flex lg:items-start">
+      {/* Sidebar Desktop: Menempel penuh dari atas sampai bawah layar */}
+      <aside className="glass-card-strong hidden w-72 shrink-0 border-r border-white/80 p-5 lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:justify-between">
+        {/* Header Brand */}
+        <div className="mb-4 flex shrink-0 items-center gap-3 px-2">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-blue-600 text-white shadow-md">
+            <Building2 className="h-5 w-5" />
           </div>
+          <div>
+            <h1 className="text-base font-extrabold tracking-tight text-gray-900">
+              Kos Alika
+            </h1>
+            <p className="text-xs font-medium text-gray-500">Panel Pemilik Kos</p>
+          </div>
+        </div>
+
+        {/* Daftar Menu (Scrollable jika layar pendek) */}
+        <div className="min-h-0 flex-1 overflow-y-auto pr-1 no-scrollbar">
           {renderNavLinks()}
         </div>
 
-        <Link
-          href="/"
-          className="mt-4 flex min-h-[42px] items-center gap-3 rounded-2xl px-3.5 py-2.5 text-sm font-bold text-rose-600 transition hover:bg-rose-50"
-        >
-          <LogOut className="h-4 w-4 shrink-0" />
-          <span>Keluar</span>
-        </Link>
+        {/* Footer Tombol Keluar */}
+        <div className="mt-3 shrink-0 border-t border-slate-200/80 pt-3">
+          <button
+            type="button"
+            onClick={handleKeluar}
+            className="flex min-h-[42px] w-full items-center gap-3 rounded-2xl px-3.5 py-2.5 text-sm font-bold text-rose-600 transition hover:bg-rose-50"
+          >
+            <LogOut className="h-4 w-4 shrink-0" />
+            <span>Keluar</span>
+          </button>
+        </div>
       </aside>
 
-      {/* Drawer Mobile & Tablet (< 1024px) */}
+      {/* Slide Drawer Mobile & Tablet (< 1024px) */}
       {mobileOpen && (
         <div className="fixed inset-0 z-50 flex lg:hidden">
           <div
             className="fixed inset-0 bg-gray-900/45 backdrop-blur-xs"
             onClick={() => setMobileOpen(false)}
           />
-          <div className="glass-card-strong relative z-10 flex w-72 max-w-[82vw] flex-col justify-between p-5">
-            <div className="overflow-y-auto no-scrollbar">
-              <div className="mb-5 flex items-center justify-between">
-                <div className="flex items-center gap-2.5">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-blue-600 text-white">
-                    <Building2 className="h-4 w-4" />
-                  </div>
-                  <span className="text-base font-extrabold text-gray-900">Kos Alika</span>
+          <div className="glass-card-strong relative z-10 flex h-full w-72 max-w-[82vw] flex-col justify-between p-5">
+            <div className="mb-4 flex shrink-0 items-center justify-between">
+              <div className="flex items-center gap-2.5">
+                <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-blue-600 text-white">
+                  <Building2 className="h-4 w-4" />
                 </div>
-                <button
-                  onClick={() => setMobileOpen(false)}
-                  aria-label="Tutup Menu"
-                  className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-gray-700 shadow-xs"
-                >
-                  <X className="h-4 w-4" />
-                </button>
+                <span className="text-base font-extrabold text-gray-900">Kos Alika</span>
               </div>
+              <button
+                onClick={() => setMobileOpen(false)}
+                aria-label="Tutup Menu"
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-gray-700 shadow-xs"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div className="min-h-0 flex-1 overflow-y-auto no-scrollbar">
               {renderNavLinks()}
             </div>
-            <Link
-              href="/"
-              className="mt-4 flex min-h-[42px] items-center gap-3 rounded-2xl px-3.5 py-2.5 text-sm font-bold text-rose-600"
-            >
-              <LogOut className="h-4 w-4" />
-              <span>Keluar</span>
-            </Link>
+
+            <div className="mt-3 shrink-0 border-t border-slate-200/80 pt-3">
+              <button
+                type="button"
+                onClick={handleKeluar}
+                className="flex min-h-[42px] w-full items-center gap-3 rounded-2xl px-3.5 py-2.5 text-sm font-bold text-rose-600 transition hover:bg-rose-50"
+              >
+                <LogOut className="h-4 w-4 shrink-0" />
+                <span>Keluar</span>
+              </button>
+            </div>
           </div>
         </div>
       )}
 
-      {/* Area Konten Utama */}
+      {/* Konten Utama */}
       <div className="min-w-0 flex-1">
         <header className="sticky top-0 z-30 flex items-center justify-between gap-3 px-4 py-3.5 sm:px-6 lg:px-8 lg:py-5">
           <div className="flex min-w-0 items-center gap-3">
